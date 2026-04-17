@@ -78,6 +78,35 @@ header {
     letter-spacing: 1px;
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    gap: 1rem;
+    min-width: 400px;
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.search-container input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    width: 100%;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.search-container:focus-within {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 15px rgba(0, 255, 170, 0.2);
+}
+
 .status-badge {
     background: rgba(0, 255, 170, 0.1);
     border: 1px solid var(--accent-primary);
@@ -246,6 +275,143 @@ h2 {
 .cap p {
     font-size: 0.85rem;
     color: var(--text-secondary);
+}
+
+/* Bates Lookup Tool */
+.bates-lookup {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.bates-lookup input {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    outline: none;
+    font-size: 0.8rem;
+}
+
+.bates-lookup button {
+    padding: 0.5rem 1rem;
+    background: var(--accent-primary);
+    color: var(--bg-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.bates-result {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--accent-secondary);
+}
+
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+    top: 10%;
+    margin: 0 auto;
+    padding: 3rem;
+    width: 80%;
+    max-width: 800px;
+    animation: modal-enter 0.4s ease;
+}
+
+@keyframes modal-enter {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    right: 2rem;
+    top: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: var(--accent-primary);
+}
+
+.modal-header {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 1rem;
+}
+
+.modal-header h2 {
+    color: var(--accent-primary);
+    margin: 0;
+}
+
+.sample-files {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.sample-files li {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: background 0.2s ease;
+}
+
+.sample-files li:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Ticker Row Interactive */
+.ticker-row {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ticker-row:hover {
+    background: rgba(0, 255, 170, 0.1);
+    transform: translateX(5px);
+}
+
+.count-tag {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+}
+
+.coverage-item {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.coverage-item:hover {
+    background: rgba(0, 210, 255, 0.05);
 }
 
 footer {

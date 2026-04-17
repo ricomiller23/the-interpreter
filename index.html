@@ -20,9 +20,15 @@
                     <p class="tagline">Forensic Document Intelligence System</p>
                 </div>
             </div>
-            <div class="status-badge">
-                <span class="pulse"></span>
-                SYSTEM OPERATIONAL
+            <div class="header-actions">
+                <div class="search-container glass">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="global-search" placeholder="Search entities, tickers, or individuals...">
+                </div>
+                <div class="status-badge">
+                    <span class="pulse"></span>
+                    SYSTEM OPERATIONAL
+                </div>
             </div>
         </header>
 
@@ -33,10 +39,15 @@
                     <div class="value" id="stat-total-docs">25,842</div>
                     <div class="sub">Items scanned across 107 entities</div>
                 </div>
-                <div class="stat-card glass" id="bates-range-card">
+                <div class="stat-card glass bates-tool" id="bates-range-card">
                     <div class="label">Bates Range Mapping</div>
                     <div class="value small">EFTA00009016 — EFTA00039024</div>
                     <div class="sub">30,009 production pages indexed</div>
+                    <div class="bates-lookup">
+                        <input type="text" id="bates-input" placeholder="Verify Bates # (e.g. EFTA00010000)">
+                        <button id="bates-search-btn">CHECK</button>
+                    </div>
+                    <div id="bates-result" class="bates-result"></div>
                 </div>
                 <div class="stat-card glass" id="entities-card">
                     <div class="label">Entity Registry</div>
@@ -49,14 +60,14 @@
                 <div class="overview-content glass">
                     <h2>Forensic Coverage Map</h2>
                     <div class="coverage-list">
-                        <div class="coverage-item">
+                        <div class="coverage-item" onclick="filterEntities('all')">
                             <span class="icon">📁</span>
                             <div>
                                 <h3>Primary Investment Archive</h3>
                                 <p>/Finance/Investment & Trading/BACKUP/</p>
                             </div>
                         </div>
-                        <div class="coverage-item">
+                        <div class="coverage-item" onclick="filterEntities('EFTA')">
                             <span class="icon">⚖️</span>
                             <div>
                                 <h3>eDiscovery Production Sets</h3>
@@ -73,7 +84,7 @@
                     </div>
                 </div>
                 <div class="recent-scans glass">
-                    <h2>Top Forensic Targets (Volume)</h2>
+                    <h2>Entity Registry <span class="count-tag" id="visible-count">107</span></h2>
                     <div class="ticker-list" id="ticker-list">
                         <!-- Populated by JS -->
                     </div>
@@ -107,6 +118,18 @@
             <p>&copy; 2026 THE INTERPRETER | Forensic Agent Layer for Antigravity</p>
         </footer>
     </div>
+
+    <!-- Modal for Entity Drill-down -->
+    <div id="entity-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Data populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
